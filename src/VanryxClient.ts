@@ -24,7 +24,7 @@ export class VanryxClient {
         });
     }
 
-    protected async request<T>(method: 'get' | 'post', path: string, data?: any, headers?: Record<string, string>): Promise<T> {
+    public async request<T>(method: 'get' | 'post', path: string, data?: any, headers?: Record<string, string>): Promise<T> {
         try {
             const response = await this.client.request<T>({
                 method,

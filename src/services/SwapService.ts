@@ -1,8 +1,10 @@
 import { VanryxClient } from '../VanryxClient';
 
-export class SwapService extends VanryxClient {
+export class SwapService {
+    constructor(private client: VanryxClient) {}
+
     async getRate(fromCurrency: string, toCurrency: string): Promise<any> {
-        return this.request('post', '/swap/rate', {
+        return this.client.request('post', '/swap/rate', {
             from_currency: fromCurrency,
             to_currency: toCurrency
         });

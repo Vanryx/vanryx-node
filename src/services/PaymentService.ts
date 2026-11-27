@@ -29,17 +29,19 @@ interface StaticAddressRequest {
     description?: string;
 }
 
-export class PaymentService extends VanryxClient {
+export class PaymentService {
+    constructor(private client: VanryxClient) {}
+
     async createInvoice(data: InvoiceRequest): Promise<any> {
         // Reject prohibited fields
         if ('allowed_assets' in data || 'to_currency' in data || 'network' in data) {
             throw new ValidationError('Fields allowed_assets, to_currency, and network are not allowed in createInvoice.');
         }
 
-        return this.request('post', '/payment/invoice', data);
+        return this.client.request('post', '/payment/invoice', data);
     }
 
     async createStaticAddress(data: StaticAddressRequest): Promise<any> {
-        return this.request('post', '/payment/static-address', data);
+        return this.client.request('post', '/payment/static-address', data);
     }
 }
