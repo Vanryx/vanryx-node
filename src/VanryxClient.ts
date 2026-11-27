@@ -35,9 +35,14 @@ export class VanryxClient {
             return response.data;
         } catch (error) {
             if (axios.isAxiosError(error)) {
-                const axiosError = error as AxiosError<{ message?: string }>;
+                const axiosError = error as AxiosError<{ message?: string; errors?: any }>;
                 const status = axiosError.response?.status;
-                const message = axiosError.response?.data?.message || axiosError.message;
+                const data = axiosError.response?.data;
+                const message = data?.message || axiosError.message;
+
+                if (status === 422 && data?.errors) {
+                    throw new ValidationError(JSON.stringify(data.errors));
+                }
 
                 switch (status) {
                     case 401: throw new AuthenticationException(message);

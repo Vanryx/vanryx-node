@@ -32,7 +32,7 @@ interface StaticAddressRequest {
 export class PaymentService extends VanryxClient {
     async createInvoice(data: InvoiceRequest): Promise<any> {
         // Reject prohibited fields
-        if (data.allowed_assets || data.to_currency || data.network) {
+        if ('allowed_assets' in data || 'to_currency' in data || 'network' in data) {
             throw new ValidationError('Fields allowed_assets, to_currency, and network are not allowed in createInvoice.');
         }
 
