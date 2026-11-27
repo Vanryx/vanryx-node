@@ -35,11 +35,14 @@ const address = await paymentService.createStaticAddress({
 
 // Swap Rate
 const rate = await swapService.getRate('XRP', 'USD');
+```
 
-// Webhook Handling
+## Webhooks
+
+```ts
 const payload = webhookHandler.parsePayload(req.body);
 if (webhookHandler.isInvoiceFulfilled(payload)) {
-    const dedupeKey = webhookHandler.getDedupeKey(payload);
-    // process payment
+const dedupeKey = webhookHandler.getDedupeKey(payload);
+// process payment
 }
 ```
