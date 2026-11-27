@@ -1,0 +1,18 @@
+{
+  "name": "@vanryx/sdk",
+  "version": "1.0.0",
+  "description": "Vanryx API SDK",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.6.0"
+  }
+}
