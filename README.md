@@ -43,10 +43,3 @@ if (webhookHandler.isInvoiceFulfilled(payload)) {
     // process payment
 }
 ```
-
-## Webhook Notes
-- Signature verification is NOT yet active or enforced by the API.
-- Use a secret token in `callback_url` (e.g., `callback_url?secret=MY_SECRET`) for verification.
-- Deduplicate webhooks using `${event}:${transaction.tx_id}`.
-- Fulfill orders only when `type === 'Invoice'` and top-level `fulfilled === true`.
-- Extension point for HMAC signature verification is included in `WebhookHandler`.
